@@ -7,6 +7,60 @@
   --steam-muted: #adadad;     /* secondary text */
 }
 
+/* firefox scrollbar colors */
+:root {
+  --scrollbar-track: #171a21;
+  --scrollbar-thumb: #2a475e;
+  --scrollbar-thumb-hover: #417a9b;
+  --scrollbar-thumb-active: #66c0f4;
+}
+
+/* chromium browsers scrollbar colors */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border: 3px solid var(--scrollbar-track);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--scrollbar-thumb-active);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--scrollbar-track);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  flex: 1;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 body {
   margin: 0;
   background: var(--steam-bg);
@@ -29,8 +83,6 @@ body {
 }
 
 .container {
-  max-width: 800px;
-  margin: 0 auto;
   padding: 24px;
 }
 
@@ -94,14 +146,311 @@ button:hover {
   border-radius: 4px;
 }
 
-ul {
-  list-style: none;
-  padding: 0;
+button:disabled,
+button:disabled:hover {
+  background: #3d4450;
+  color: var(--steam-muted);
+  cursor: not-allowed;
 }
 
-li {
-  padding: 8px 0;
-  border-bottom: 1px solid #1b2838;
+.sidebar,
+.sidebar * {
+  box-sizing: border-box;
+}
+
+.sidebar {
+  background: var(--steam-header);
+  min-width: 0;
+  border-right: 1px solid #000;
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+
+.sidebar-header h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.party-count {
+  color: var(--steam-blue);
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.sidebar-hint {
+  color: var(--steam-muted);
+  font-size: 0.85rem;
+  margin: 0 8px 8px;
+}
+
+.sidebar .error {
+  margin: 0 8px;
+  font-size: 0.85rem;
+}
+
+.friend-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.friend {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.friend:hover {
+  background: rgba(102, 192, 244, 0.08);
+}
+
+.friend.selected,
+.friend.selected:hover {
+  background: var(--steam-panel);
+  border-color: var(--steam-blue);
+}
+
+.friend:disabled,
+.friend:disabled:hover {
+  background: transparent;
+  opacity: 0.4;
+}
+
+.friend:focus-visible {
+  outline: 2px solid var(--steam-blue);
+  outline-offset: 2px;
+}
+
+.friend-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.friend-avatar {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  background: var(--steam-panel);
+}
+
+.status-dot {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #6b6b6b;
+  border: 2px solid var(--steam-header);
+}
+
+.status-dot.online {
+  background: var(--steam-blue);
+}
+
+.status-dot.in-game {
+  background: #90ba3c;
+}
+
+.friend-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.friend-name {
+  color: #fff;
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.friend-status {
+  font-size: 0.8rem;
+  color: var(--steam-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.friend-status.online {
+  color: var(--steam-blue);
+}
+
+.friend-status.in-game {
+  color: #90ba3c;
+}
+
+.friend-check,
+.friend-remove,
+.friend-remove:hover {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--steam-muted);
+  border-radius: 4px;
+  color: var(--steam-muted);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.friend.selected .friend-check {
+  background: var(--steam-blue);
+  border-color: var(--steam-blue);
+  color: var(--steam-header);
+}
+
+.sidebar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.compare-selected {
+  width: 100%;
+}
+
+.manage-friends,
+.manage-friends:hover {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--steam-blue);
+  color: var(--steam-blue);
+  font-size: 0.9rem;
+}
+
+.manage-friends:hover {
+  background: rgba(102, 192, 244, 0.1);
+}
+
+.add-friend {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 4px;
+}
+
+.add-friend input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  margin: 0;
+}
+
+.add-friend button {
+  padding: 8px 14px;
+  font-size: 0.9rem;
+}
+
+.friend-remove:hover {
+  border-color: #ff6b6b;
+  color: #ff6b6b;
+}
+
+.compared-names {
+  color: var(--steam-blue);
+  margin-top: -8px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 4px;
+  background: var(--steam-bg);
+}
+
+.game-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.game-table th,
+.game-table td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--steam-panel);
+  white-space: nowrap;
+}
+
+.game-table thead th {
+  background: var(--steam-header);
+  color: var(--steam-muted);
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.game-table thead th.sorted {
+  color: var(--steam-blue);
+}
+
+.game-table tbody th {
+  font-weight: normal;
+  width: 100%;
+  white-space: normal;
+}
+
+.game-table tbody tr:hover {
+  background: rgba(102, 192, 244, 0.06);
+}
+
+.game-table tbody tr:last-child th,
+.game-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.game-table .time-col {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-table td.sorted {
+  color: #fff;
+  font-weight: bold;
+}
+
+.game-table td.unplayed {
+  color: var(--steam-muted);
+  opacity: 0.6;
+}
+
+.game-table td.combined {
+  background: rgba(42, 71, 94, 0.35);
+}
+
+.game-cell {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -121,16 +470,60 @@ select {
 }
 
 .game-icon {
+  display: block;
   width: 32px;
   height: 32px;
-  border-radius: 3px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  background: var(--steam-panel);
+  box-shadow: 0 0 0 2px rgba(199, 213, 224, 0.5);
 }
 
 .game-name {
-  flex: 1;
+  color: #fff;
 }
 
-.game-time {
+.page-nav {
+  display: flex;
+  gap: 4px;
+  padding: 0 20px;
+  background: var(--steam-header);
+  border-bottom: 1px solid #000;
+}
+
+.page-tab,
+.page-tab:hover {
+  background: transparent;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
   color: var(--steam-muted);
-  font-size: 0.9rem;
+  padding: 12px 18px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.page-tab:hover {
+  color: #fff;
+}
+
+.page-tab.active {
+  color: #fff;
+  border-bottom-color: var(--steam-blue);
+}
+
+.page-tab:focus-visible {
+  outline: 2px solid var(--steam-blue);
+  outline-offset: -2px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid #000;
+  }
 }
